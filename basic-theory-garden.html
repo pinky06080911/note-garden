@@ -67,7 +67,7 @@ function makeQuestion(){
  }
  if(level===3){let key=['C','F','G','D'][Math.floor(Math.random()*4)];return{prompt:'Which major key has this key signature?',visual:keySvg(key),answer:key+' major',options:shuffle(['C','F','G','D'].map(x=>x+' major'))}}
  if(level===4){
-  let size=2+Math.floor(Math.random()*6),base=28+Math.floor(Math.random()*5),mk=x=>({l:letters[x%7],o:Math.floor(x/7)}),pair=[mk(base),mk(base+size-1)],answer=['','2nd','3rd','4th','5th','6th','7th'][size];
+  let size=2+Math.floor(Math.random()*6),base=28+Math.floor(Math.random()*5),mk=x=>({l:letters[x%7],o:Math.floor(x/7)}),pair=[mk(base),mk(base+size-1)],answer=['','2nd','3rd','4th','5th','6th','7th'][size-1];
   return{prompt:'What is the interval from the lower note to the higher note?',visual:noteSvg(pair,'treble',false),answer,options:shuffle(['2nd','3rd','4th','5th','6th','7th'])}
  }
  let key=['C','G','D','F'][Math.floor(Math.random()*4)],notes=keyChords[key];
