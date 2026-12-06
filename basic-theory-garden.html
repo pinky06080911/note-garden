@@ -39,7 +39,7 @@ function noteSvg(notes,clef='treble',accidentals=true,stacked=false){
  return '<svg class="art" viewBox="0 0 420 230" role="img" aria-label="'+(clef==='treble'?'Treble':'Bass')+' clef music staff"><rect x="5" y="8" width="410" height="210" rx="20" fill="#fff9ed" stroke="#f1eadb" stroke-width="2"/>'+inner+'<text x="42" y="158" font-size="91" fill="#586789">'+(clef==='treble'?'𝄞':'𝄢')+'</text>'+heads+chordStem+'</svg>'
 }
 const signatures={C:[],G:['F#'],D:['F#','C#'],F:['Bb']};
-const signPos={'F#':90,'C#':120,'G#':80,'D#':110,'A#':130,'E#':100,'B#':140,'Bb':130,'Eb':100,'Ab':140,'Db':110,'Gb':150,'Cb':120};
+const signPos={'F#':99,'C#':129,'G#':89,'D#':119,'A#':139,'E#':109,'B#':149,'Bb':139,'Eb':109,'Ab':149,'Db':119,'Gb':159,'Cb':129};
 function keySvg(key){let syms=signatures[key],inner=[90,110,130,150,170].map(y=>'<line x1="22" x2="398" y1="'+y+'" y2="'+y+'" stroke="#78859b" stroke-width="2"/>').join('')+syms.map((s,i)=>'<text x="'+(131+i*22)+'" y="'+signPos[s]+'" font-size="26" fill="#586789">'+(s[1]==='#'?'♯':'♭')+'</text>').join('');return '<svg class="art" viewBox="0 0 420 230" role="img" aria-label="Treble clef key signature with '+(syms.length?syms.join(' and '):'no accidentals')+'">'+ '<rect x="5" y="8" width="410" height="210" rx="20" fill="#fff9ed" stroke="#f1eadb" stroke-width="2"/>'+inner+'<text x="42" y="158" font-size="91" fill="#586789">𝄞</text></svg>'}
 const pitchPool=[
 {l:'C',o:4,a:'#'},{l:'D',o:4,a:'b'},{l:'D',o:4,a:'#'},{l:'E',o:4,a:'b'},{l:'F',o:4,a:'#'},{l:'G',o:4,a:'b'},{l:'G',o:4,a:'#'},{l:'A',o:4,a:'b'},{l:'B',o:4,a:'b'},
