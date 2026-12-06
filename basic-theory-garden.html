@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff8eb">
+<title>Basic Music Theory Garden — a little music theory game</title>
+<style>
+:root{--ink:#30405b;--muted:#7d8999;--paper:#fffefa;--coral:#ff806c;--mint:#e3f4e6;--yellow:#ffedcf;--blue:#e7f0ff;--lilac:#eee8fb}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 92% 5%,#fff0ce,transparent 25%),radial-gradient(ellipse at 4% 30%,#e3f4e8,transparent 27%),#fffaf2;color:var(--ink);font-family:"Trebuchet MS",Arial,sans-serif}button{font:inherit;touch-action:manipulation;cursor:pointer}.shell{max-width:1050px;margin:auto;padding:0 20px 20px}.top{height:66px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee7dc}.brand{font-weight:900;font-size:18px;text-decoration:none;color:inherit}.brand i{font-style:normal;background:var(--coral);color:white;padding:8px 10px;border-radius:12px;margin-right:8px;box-shadow:0 3px #e56d5a}.pill{background:#e8f4e8;color:#53735a;padding:8px 12px;border-radius:20px;font-size:11px;font-weight:bold;text-decoration:none}.hero{margin:17px 0 21px;padding:20px 6%;min-height:155px;border-radius:25px;background:var(--yellow);display:flex;align-items:center;justify-content:space-between;overflow:hidden}.eyebrow{font-size:10px;letter-spacing:1.5px;color:#d07859;font-weight:bold;margin:0 0 6px}.hero h1{font-size:clamp(30px,5vw,43px);line-height:1.02;letter-spacing:-1px;margin:0}.hero h1 b{color:#e57761}.hero p{max-width:630px;color:#6f7b8c;font-size:13px;line-height:1.5;margin:9px 0 0}.hero .flower{font-size:70px;margin-left:15px;filter:drop-shadow(0 4px #e8a690)}.heading{display:flex;justify-content:space-between;align-items:end;margin:0 2px 9px}.heading h2{font-size:20px;margin:0}.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.level{border:2px solid #f0ebdf;border-radius:14px;background:var(--paper);color:var(--ink);padding:10px;text-align:left;min-height:65px;display:flex;gap:8px;align-items:center}.level.active{border-color:var(--coral);background:#fff3ed}.num{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:10px;background:#dff1e1;font-weight:bold}.level:nth-child(2) .num{background:#ffedbd}.level:nth-child(3) .num{background:#dfeeff}.level:nth-child(4) .num{background:#fbe0d9}.level:nth-child(5) .num{background:#e7ddfa}.level strong{display:block;font-size:10px;line-height:1.25}.level small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.layout{display:grid;grid-template-columns:1.5fr .8fr;gap:13px;margin-top:15px}.card{background:var(--paper);border:1px solid #eee8dc;border-radius:22px;box-shadow:0 10px 28px #66553b0c}.game{padding:19px 21px}.ghead{display:flex;justify-content:space-between;align-items:center;gap:10px}.ghead h2{font-size:19px;margin:0}.count{background:#f0f2f5;padding:7px 10px;border-radius:18px;font-size:10px;font-weight:bold;color:#788296;white-space:nowrap}.progress{height:7px;background:#efede7;border-radius:8px;margin:12px 0 16px;overflow:hidden}.progress i{display:block;height:100%;background:#87c99e;border-radius:8px}.prompt{display:flex;justify-content:space-between;align-items:center;gap:8px}.prompt h3{font-size:15px;margin:2px 0}.prompt small{font-size:9px;letter-spacing:.8px;color:#9399a5;font-weight:bold}.art{display:block;width:100%;max-height:245px;margin:9px auto 7px}.rhythm{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;min-height:150px;padding:14px;background:#fff9ed;border:1px solid #f1eadb;border-radius:18px;margin:12px 0}.beat{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:76px;min-height:82px;padding:10px 12px;border-radius:14px;background:white;border:1px solid #eee5d7;box-shadow:0 3px #f0ebdf}.beat b{font-size:32px;line-height:1}.beat small{font-size:10px;color:var(--muted);margin-top:5px}.answers{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:9px}.answer{min-width:72px;min-height:48px;padding:9px 13px;border:2px solid #ece9e1;border-radius:13px;background:white;box-shadow:0 3px #eeece6;color:#394865;font-weight:bold;font-size:14px}.answer:hover:not(:disabled){border-color:#89c9a0}.answer.good{background:#e3f5e7;border-color:#80c99a;color:#36764f}.answer.bad{background:#fff0e9;border-color:#f2a18c;color:#ad5545}.feedback{margin:11px auto 0;padding:9px;border-radius:12px;max-width:400px;text-align:center;font-weight:bold;font-size:12px}.feedback.good{background:#edf8ef;color:#397d56}.feedback.try{background:#fff3e6;color:#a6634c}.next,.again{display:block;border:0;margin:10px auto 0;padding:11px 16px;border-radius:12px;background:#586789;color:white;font-weight:bold;box-shadow:0 3px #414d6c}.guide{padding:17px;background:#eff8ef;border-color:#e1efdf}.guide-icon{float:right;background:#dceddd;border-radius:14px;padding:7px 11px;font-size:24px}.guide h3{margin:2px 0 8px;font-size:17px}.copy{color:#687a6c;font-size:11px;line-height:1.5}.tip{margin-top:11px;padding:10px;background:#fff3d8;border-radius:12px;color:#796d51;font-size:10px;line-height:1.45}.score{border-top:1px dashed #cbddcc;margin-top:12px;padding-top:10px;color:#718575;font-size:11px;font-weight:bold}.score strong{float:right;color:#526181;font-size:15px}.finish{min-height:300px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center}.finish .emoji{font-size:51px}.finish h3{margin:6px;font-size:22px}.finish p{color:#77808f}.finish b{color:#e47761}footer{display:flex;justify-content:space-between;color:#9a9aa0;font-size:10px;padding:16px 3px 4px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.levels{grid-template-columns:repeat(3,1fr)}}@media(max-width:540px){.shell{padding:0 11px 14px}.top{height:56px}.brand{font-size:15px}.pill{font-size:9px;padding:7px 9px}.hero{margin:12px 0 17px;padding:16px;border-radius:21px;min-height:130px}.hero h1{font-size:30px}.hero p{font-size:11px}.hero .flower{font-size:45px}.levels{grid-template-columns:repeat(2,1fr);gap:6px}.level{min-height:57px;padding:7px;gap:6px}.num{width:27px;height:27px;font-size:11px}.level strong{font-size:9px}.level small{font-size:8px}.heading h2{font-size:18px}.game{padding:14px 10px;border-radius:19px}.ghead h2{font-size:15px}.count{font-size:9px;padding:7px}.prompt h3{font-size:14px}.art{max-height:210px}.rhythm{min-height:130px;gap:6px;padding:9px}.beat{min-width:65px;min-height:72px;padding:8px}.beat b{font-size:28px}.answer{min-width:60px;min-height:46px;padding:8px 10px;font-size:12px}.guide{padding:14px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body><div class="shell">
+<header class="top"><a class="brand" href="index.html"><i>♫</i> music garden</a><a class="pill" href="index.html">⌂ Home</a></header>
+<section class="hero"><div><p class="eyebrow">YOUR MUSICAL ADVENTURE · GAME 4</p><h1>Music theory<br><b>in a little garden!</b></h1><p>Five friendly levels of music theory practice, with five questions in each one.</p></div><div class="flower" aria-hidden="true">🌼</div></section>
+<section><div class="heading"><div><p class="eyebrow">PICK YOUR PATH</p><h2>Choose a level</h2></div><span style="color:#8991a0;font-size:11px">5 levels · 5 questions each</span></div><div id="levels" class="levels"></div></section>
+<section class="layout"><article id="game" class="card game"></article><aside id="guide" class="card guide"></aside></section>
+<footer><span>Made for curious little musicians</span><span>♪ ♫ ♪</span></footer></div>
+<script>
+(()=>{'use strict';
+const levelInfo=[
+{name:'Beats & time signatures',hint:'Count the beats in the bar. Which time signature has that many beats?'},
+{name:'Pitch detectives',hint:'Read the clef, note and accidental together to name the written pitch.'},
+{name:'Keys & scales',hint:'Look at the sharps or flats in the key signature. Which major key does it show?'},
+{name:'Interval garden',hint:'Count the letter names from the lower note to the higher note, including both notes.'},
+{name:'Tonic triads',hint:'A tonic triad is built on the first, third and fifth notes of its major scale.'}
+];
+const $=s=>document.querySelector(s),shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},letters=['C','D','E','F','G','A','B'],li=Object.fromEntries(letters.map((x,i)=>[x,i]));
+let level=1,round=0,score=0,answered=false,done=false,qset=[],q=null,selected='';
+function noteSvg(notes,clef='treble',accidentals=true){
+ const lines=[90,110,130,150,170],bottom=170,bottomD=clef==='treble'?letters.indexOf('E')+4*7:letters.indexOf('G')+2*7;
+ const pos=n=>n.o*7+li[n.l],y=n=>bottom-(pos(n)-bottomD)*10;
+ let inner=lines.map(v=>'<line x1="22" x2="398" y1="'+v+'" y2="'+v+'" stroke="#78859b" stroke-width="2"/>').join('');
+ let heads=notes.map((n,i)=>{let x=notes.length===1?229:notes.length===2?140+i*100:155+i*35,yy=y(n),step=pos(n)-bottomD,ledger='';
+ for(let k=step<0?Math.ceil(step/2)*2:Math.ceil((step-8)/2)*2;k<=step&&k<0;k+=2)ledger+='<line x1="'+(x-19)+'" x2="'+(x+19)+'" y1="'+(bottom-k*10)+'" y2="'+(bottom-k*10)+'" stroke="#e57863" stroke-width="2"/>';
+ for(let k=step>8?10:99;k<=step&&k>8;k+=2)ledger+='<line x1="'+(x-19)+'" x2="'+(x+19)+'" y1="'+(bottom-k*10)+'" y2="'+(bottom-k*10)+'" stroke="#e57863" stroke-width="2"/>';
+ let accidental=accidentals&&n.a?'<text x="'+(x-31)+'" y="'+(yy+7)+'" font-size="27" text-anchor="middle" fill="#586789">'+(n.a==='#'?'♯':'♭')+'</text>':'';
+ return ledger+accidental+'<ellipse cx="'+x+'" cy="'+yy+'" rx="13" ry="9" fill="#364663" transform="rotate(-18 '+x+' '+yy+')"/>'+(notes.length===1?'<line x1="'+(x+11)+'" x2="'+(x+11)+'" y1="'+(yy+2)+'" y2="'+(yy-47)+'" stroke="#364663" stroke-width="3"/>':'')
+ }).join('');
+ return '<svg class="art" viewBox="0 0 420 230" role="img" aria-label="'+(clef==='treble'?'Treble':'Bass')+' clef music staff"><rect x="5" y="8" width="410" height="210" rx="20" fill="#fff9ed" stroke="#f1eadb" stroke-width="2"/>'+inner+'<text x="42" y="158" font-size="91" fill="#586789">'+(clef==='treble'?'𝄞':'𝄢')+'</text>'+heads+'</svg>'
+}
+const signatures={C:[],G:['F#'],D:['F#','C#'],F:['Bb']};
+const signPos={'F#':90,'C#':120,'G#':80,'D#':110,'A#':130,'E#':100,'B#':140,'Bb':130,'Eb':100,'Ab':140,'Db':110,'Gb':150,'Cb':120};
+function keySvg(key){let syms=signatures[key],inner=[90,110,130,150,170].map(y=>'<line x1="22" x2="398" y1="'+y+'" y2="'+y+'" stroke="#78859b" stroke-width="2"/>').join('')+syms.map((s,i)=>'<text x="'+(131+i*22)+'" y="'+signPos[s]+'" font-size="26" fill="#586789">'+(s[1]==='#'?'♯':'♭')+'</text>').join('');return '<svg class="art" viewBox="0 0 420 230" role="img" aria-label="Treble clef key signature with '+(syms.length?syms.join(' and '):'no accidentals')+'">'+ '<rect x="5" y="8" width="410" height="210" rx="20" fill="#fff9ed" stroke="#f1eadb" stroke-width="2"/>'+inner+'<text x="42" y="158" font-size="91" fill="#586789">𝄞</text></svg>'}
+const pitchPool=[
+{l:'C',o:4,a:'#'},{l:'D',o:4,a:'b'},{l:'D',o:4,a:'#'},{l:'E',o:4,a:'b'},{l:'F',o:4,a:'#'},{l:'G',o:4,a:'b'},{l:'G',o:4,a:'#'},{l:'A',o:4,a:'b'},{l:'B',o:4,a:'b'},
+{l:'A',o:2,a:'#'},{l:'B',o:2,a:'b'},{l:'C',o:3,a:'#'},{l:'D',o:3,a:'b'},{l:'F',o:3,a:'#'},{l:'G',o:3,a:'b'}
+];
+const accidentalName=n=>n.l+n.a+n.o;
+const keyChords={C:[{l:'C',o:4},{l:'E',o:4},{l:'G',o:4}],G:[{l:'G',o:4},{l:'B',o:4},{l:'D',o:5}],D:[{l:'D',o:4},{l:'F',o:4,a:'#'},{l:'A',o:4}],F:[{l:'F',o:4},{l:'A',o:4},{l:'C',o:5}]};
+function makeQuestion(){
+ if(level===1){
+  let target=[2,3,4][Math.floor(Math.random()*3)];
+  const patterns={2:[['♩','Crotchet'],['♩','Crotchet']],3:[['𝅗𝅥','Minim'],['♩','Crotchet']],4:[['𝅝','Semibreve']]};
+  const bars={2:[patterns[2], [['𝅗𝅥','Minim']],[['♪','Quaver'],['♪','Quaver'],['♪','Quaver'],['♪','Quaver']]],3:[patterns[3],[['♩','Crotchet'],['♩','Crotchet'],['♩','Crotchet']],[['𝅗𝅥','Minim'],['♩','Crotchet']]],4:[patterns[4],[['𝅗𝅥','Minim'],['𝅗𝅥','Minim']],[['♩','Crotchet'],['♩','Crotchet'],['♩','Crotchet'],['♩','Crotchet']]]};
+  let bar=bars[target][Math.floor(Math.random()*bars[target].length)];
+  return{prompt:'How many beats are in this bar?',visual:'<div class="rhythm">'+bar.map(a=>'<div class="beat"><b>'+a[0]+'</b><small>'+a[1]+'</small></div>').join('')+'</div>',answer:target+'/4',options:shuffle(['2/4','3/4','4/4'])}
+ }
+ if(level===2){
+  let clef=Math.random()<.5?'treble':'bass',p=pitchPool.filter(n=>clef==='treble'?n.o>=4:n.o<4),target=p[Math.floor(Math.random()*p.length)],answer=accidentalName(target),near=p.filter(n=>n!==target).map(accidentalName),options=shuffle([answer,...shuffle(near.filter(x=>x!==answer)).slice(0,2)]);
+  return{prompt:'What is the name of this note?',visual:noteSvg([target],clef),answer,options}
+ }
+ if(level===3){let key=['C','F','G','D'][Math.floor(Math.random()*4)];return{prompt:'Which major key has this key signature?',visual:keySvg(key),answer:key+' major',options:shuffle(['C','F','G','D'].map(x=>x+' major'))}}
+ if(level===4){
+  let size=2+Math.floor(Math.random()*6),base=28+Math.floor(Math.random()*5),mk=x=>({l:letters[x%7],o:Math.floor(x/7)}),pair=[mk(base),mk(base+size-1)],answer=['','2nd','3rd','4th','5th','6th','7th'][size];
+  return{prompt:'What is the interval from the lower note to the higher note?',visual:noteSvg(pair,'treble',false),answer,options:shuffle(['2nd','3rd','4th','5th','6th','7th'])}
+ }
+ let key=['C','G','D','F'][Math.floor(Math.random()*4)],notes=keyChords[key];
+ return{prompt:'Which major key is this tonic triad built on?',visual:noteSvg(notes,'treble'),answer:key+' major',options:shuffle(['C','G','D','F'].map(x=>x+' major'))}
+}
+function newSet(){qset=shuffle(Array.from({length:5},makeQuestion));round=0;score=0;answered=false;done=false;selected='';q=null}
+function drawLevels(){$('#levels').innerHTML=levelInfo.map((x,i)=>'<button class="level '+(level===i+1?'active':'')+'" data-level="'+(i+1)+'" aria-pressed="'+(level===i+1)+'"><span class="num">0'+(i+1)+'</span><span><strong>'+x.name+'</strong><small>Level '+(i+1)+' · 5 questions</small></span></button>').join('');document.querySelectorAll('.level').forEach(b=>b.onclick=()=>{level=+b.dataset.level;newSet();render()})}
+function drawGame(){
+ if(done){$('#game').innerHTML='<div class="finish"><div class="emoji">'+(score>=4?'🌟':'🌼')+'</div><h3>'+(score>=4?'Theory star!':'Lovely learning!')+'</h3><p>You got <b>'+score+' out of 5</b> right.</p><button class="again" id="again">Play this level again ↻</button></div>';$('#again').onclick=()=>{newSet();render()};return}
+ if(!q)q=qset[round];
+ const result=answered?'<div class="feedback '+(selected===q.answer?'good':'try')+'" role="status">'+(selected===q.answer?'✦ Correct! ':'🌼 Good try! The answer is ')+q.answer+'.</div><button class="next" id="next">'+(round===4?'See my score':'Next question')+' →</button>':'';
+ $('#game').innerHTML='<div class="ghead"><div><p class="eyebrow">LEVEL '+level+'</p><h2>'+levelInfo[level-1].name+'</h2></div><span class="count">Question '+(round+1)+' of 5</span></div><div class="progress"><i style="width:'+(round/5*100)+'%"></i></div><div class="prompt"><div><small>HAVE A THINK</small><h3>'+q.prompt+'</h3></div></div>'+q.visual+'<div class="answers">'+q.options.map(a=>'<button class="answer '+(answered&&a===q.answer?'good ':'')+(answered&&a===selected&&a!==q.answer?'bad':'')+'" data-answer="'+a+'" '+(answered?'disabled':'')+'>'+a+'</button>').join('')+'</div>'+result;
+ document.querySelectorAll('.answer').forEach(b=>b.onclick=()=>{if(answered)return;selected=b.dataset.answer;answered=true;if(selected===q.answer)score++;render()});
+ let next=$('#next');if(next)next.onclick=()=>{if(round===4){done=true}else{round++;q=null;answered=false;selected=''}render()}
+}
+function drawGuide(){$('#guide').innerHTML='<div class="guide-icon">📚</div><p class="eyebrow">A LITTLE HELPER</p><h3>'+levelInfo[level-1].name+'</h3><p class="copy">'+levelInfo[level-1].hint+'</p><div class="tip">💡 Take your time. Look closely at the symbols before you choose.</div><div class="score">🌷 &nbsp; Score <strong>'+score+' / 5</strong></div>'}
+function render(){drawLevels();drawGame();drawGuide()}
+newSet();render()
+})();
+</script></body></html>
+
