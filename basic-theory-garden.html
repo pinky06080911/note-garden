@@ -53,7 +53,7 @@ function makeQuestion(){
   const patterns={2:[['♩','Crotchet'],['♩','Crotchet']],3:[['𝅗𝅥','Minim'],['♩','Crotchet']],4:[['𝅝','Semibreve']]};
   const bars={2:[patterns[2], [['𝅗𝅥','Minim']],[['♪','Quaver'],['♪','Quaver'],['♪','Quaver'],['♪','Quaver']]],3:[patterns[3],[['♩','Crotchet'],['♩','Crotchet'],['♩','Crotchet']],[['𝅗𝅥','Minim'],['♩','Crotchet']]],4:[patterns[4],[['𝅗𝅥','Minim'],['𝅗𝅥','Minim']],[['♩','Crotchet'],['♩','Crotchet'],['♩','Crotchet'],['♩','Crotchet']]]};
   let bar=bars[target][Math.floor(Math.random()*bars[target].length)];
-  return{prompt:'How many beats are in this bar?',visual:'<div class="rhythm">'+bar.map(a=>'<div class="beat"><b>'+a[0]+'</b><small>'+a[1]+'</small></div>').join('')+'</div>',answer:target+'/4',options:shuffle(['2/4','3/4','4/4'])}
+  return{prompt:'How many beats are in this bar?',visual:'<div class="rhythm">'+bar.map(a=>'<div class="beat"><b>'+a[0]+'</b><small>'+a[1]+'</small></div>').join('')+'</div>',answer:String(target),options:shuffle(['2','3','4'])}
  }
  if(level===2){
   let clef=Math.random()<.5?'treble':'bass',p=pitchPool.filter(n=>clef==='treble'?n.o>=4:n.o<4),target=p[Math.floor(Math.random()*p.length)],answer=accidentalName(target),near=p.filter(n=>n!==target).map(accidentalName),options=shuffle([answer,...shuffle(near.filter(x=>x!==answer)).slice(0,2)]);
