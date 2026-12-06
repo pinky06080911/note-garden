@@ -37,7 +37,7 @@ const levels=[
 ];
 let level=1,round=1,score=0,answered=false,selected='',done=false,seed=0,order=[];
 const $=s=>document.querySelector(s),current=()=>levels[level-1];
-function setOrder(){let a=current().notes.slice(),n=(seed+level*3)%a.length;order=a.slice(n).concat(a.slice(0,n))}
+function setOrder(){let a=current().notes.slice();if(level===3||level===4){order=[];while(order.length<10){let batch=a.slice();for(let i=batch.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[batch[i],batch[j]]=[batch[j],batch[i]]}if(batch[0]===order[order.length-1]){let j=1+Math.floor(Math.random()*(batch.length-1));[batch[0],batch[j]]=[batch[j],batch[0]]}order.push(...batch)}order.length=10;return}let n=(seed+level*3)%a.length;order=a.slice(n).concat(a.slice(0,n))}
 function prompt(){return order[(round-1)%order.length]}
 function staff(note,clef){
 let step=note.o*7+L.indexOf(note.l),bottom=clef==='treble'?30:18,top=clef==='treble'?34:26,y=240-(step-bottom)*11,led=[];
