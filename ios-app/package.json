@@ -1,0 +1,20 @@
+{
+  "name": "music-garden-ios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Capacitor iOS app for the Music Explorer games",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/prepare-web.mjs",
+    "ios:add": "npm run build && cap add ios",
+    "ios:sync": "npm run build && cap sync ios",
+    "ios:open": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.0.0",
+    "@capacitor/ios": "^9.0.0"
+  }
+}
